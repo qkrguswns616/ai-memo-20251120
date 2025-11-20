@@ -44,7 +44,12 @@ cp .env.example .env.local
 `.env.local` 파일에 다음 내용을 추가하세요:
 
 ```env
+# Google Gemini API Key
 GEMINI_API_KEY=your_gemini_api_key_here
+
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 **Gemini API 키 발급 방법:**
@@ -52,7 +57,31 @@ GEMINI_API_KEY=your_gemini_api_key_here
 2. "Create API Key" 버튼 클릭
 3. 생성된 API 키를 복사하여 `.env.local` 파일에 붙여넣기
 
+**Supabase 설정 방법:**
+1. [Supabase](https://supabase.com)에 접속하여 프로젝트 생성
+2. 프로젝트 설정에서 API URL과 Anon Key 확인
+3. 위 환경 변수에 설정
+
 > ⚠️ **보안 주의사항**: `.env.local` 파일은 절대 Git에 커밋하지 마세요. API 키가 노출되면 보안 문제가 발생할 수 있습니다.
+
+### 배포 환경 설정
+
+배포 환경(Vercel, Netlify 등)에서는 환경 변수를 플랫폼의 설정에서 추가해야 합니다:
+
+**필수 환경 변수:**
+- `GEMINI_API_KEY`: Google Gemini API 키
+- `NEXT_PUBLIC_SUPABASE_URL`: Supabase 프로젝트 URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase Anon Key
+
+**Vercel 배포 시:**
+1. 프로젝트 설정 → Environment Variables
+2. 위 환경 변수들을 추가
+3. 재배포
+
+**Netlify 배포 시:**
+1. Site settings → Environment variables
+2. 위 환경 변수들을 추가
+3. 재배포
 
 ### 3. 개발 서버 실행
 

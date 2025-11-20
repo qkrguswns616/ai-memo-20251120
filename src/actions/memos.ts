@@ -12,7 +12,6 @@ interface MemoRow {
   category: string
   tags: string[]
   summary: string | null
-  image_url: string | null
   created_at: string
   updated_at: string
 }
@@ -26,7 +25,6 @@ function rowToMemo(row: MemoRow): Memo {
     category: row.category,
     tags: row.tags,
     summary: row.summary || undefined,
-    imageUrl: row.image_url || undefined,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }

@@ -5,7 +5,6 @@ export interface Memo {
   category: string
   tags: string[]
   summary?: string
-  imageUrl?: string
   createdAt: string
   updatedAt: string
 }
